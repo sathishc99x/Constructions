@@ -3,12 +3,12 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base:"/Constructions",
+  base: '/Constructions/',
   server: {
     port: 3000,
-    strictPort: true, // optional: fail instead of auto-picking another port if 3000 is busy
+    strictPort: true,
   },
   preview: {
-    port: 4173, // optional: port for `npm run preview`
+    port: 4173,
   },
 });
