@@ -1,0 +1,35 @@
+﻿.hero-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 188, 0, 0.55);
+  background: rgba(252, 188, 0, 0.12);
+  pointer-events: none;
+  z-index: 80;
+  will-change: transform, opacity;
+  transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, opacity 0.15s ease;
+}
+
+.hero-cursor-ring.hovered {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(252, 188, 0, 0.9);
+}
+
+.hero-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: rgba(252, 188, 0, 0.94);
+  box-shadow: 0 0 12px rgba(252, 188, 0, 0.45);
+  pointer-events: none;
+  z-index: 81;
+  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
+}

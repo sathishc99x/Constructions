@@ -1,0 +1,229 @@
+﻿/* =========================================================
+   HERO SECTION
+   ========================================================= */
+.hero-section {
+  position: relative;
+  min-height: 680px;
+  height: 100svh;
+  background-color: var(--charcoal);
+  color: var(--white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header,
+  .site-header a,
+  .site-header button,
+  .hero-section,
+  .hero-section a,
+  .hero-section button {
+    cursor: none;
+  }
+}
+
+.hero-bg-wrap,
+.hero-bg-wrap.photo-vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: 68% center;
+  background-repeat: no-repeat;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-scrim-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 20, 43, 0.92) 0%,
+    rgba(0, 20, 43, 0.76) 44%,
+    rgba(0, 20, 43, 0.25) 74%,
+    rgba(0, 20, 43, 0.08) 100%
+  );
+}
+
+.hero-scrim-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 20, 43, 0) 0%,
+    rgba(0, 20, 43, 0.58) 55%,
+    rgba(0, 20, 43, 0.92) 100%
+  );
+}
+
+/* Staggered Entrance */
+.hero-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.75s var(--ease-expo), transform 0.75s var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.hero-section.is-revealed .hero-reveal-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 88px;
+  padding-bottom: 1.5rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--brass-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 1.35rem;
+  max-width: 100%;
+}
+
+.hero-eyebrow-line {
+  width: 32px;
+  height: 1px;
+  flex-shrink: 0;
+  background-color: var(--brass-light);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.hero-section.is-revealed .hero-eyebrow-line {
+  transform: scaleX(1);
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 6.4vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  max-width: 16ch;
+  /* color: var(--white); */
+}
+
+.hero-title-white {
+  color: #FFFFFF;
+}
+
+.hero-title-gold {
+  color: var(--orange);
+}
+
+.hero-accent-bar {
+  width: min(560px, 78vw);
+  height: 4px;
+  background-color: var(--orange);
+  margin-top: 0.95rem;
+  margin-bottom: 1.5rem;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.65s var(--ease-expo) 0.25s;
+}
+
+.hero-section.is-revealed .hero-accent-bar {
+  transform: scaleX(1);
+}
+
+.hero-subcopy {
+  max-width: 540px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(236, 243, 250, 0.92);
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 1.75rem;
+}
+
+.hero-explore-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.hero-bottom-bar {
+  position: relative;
+  z-index: 6;
+  padding-bottom: 1.35rem;
+}
+
+.hero-bottom-inner {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+}
+
+.hero-zones {
+  font-size: 0.75rem;
+  color: rgba(236, 243, 250, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.hero-zones span.sep {
+  margin: 0 0.65rem;
+  color: rgba(172, 128, 84, 0.7);
+}
+
+.hero-scroll-cue {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (min-width: 640px) {
+  .hero-scroll-cue {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-item,
+  .hero-eyebrow-line,
+  .hero-accent-bar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

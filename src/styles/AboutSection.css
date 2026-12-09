@@ -1,0 +1,118 @@
+﻿/* =========================================================
+   ABOUT SECTION (7:5 Split)
+   ========================================================= */
+.about-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+  }
+}
+
+.section-heading {
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 0.94;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-narrative {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: rgba(0, 28, 61, 0.92);
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .about-narrative {
+    font-size: 1.22rem;
+  }
+}
+
+.word-reveal {
+  display: inline-block;
+  transition: none;
+}
+
+.about-meta-row {
+  border-top: 1px solid rgba(172, 128, 84, 0.45);
+  padding-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.25rem;
+}
+
+.about-meta-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.25rem;
+}
+
+.about-meta-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--charcoal);
+}
+
+.about-photo-frame {
+  max-width: 440px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-photo-wireframe {
+  position: relative;
+  padding: 0 14px 14px 0;
+}
+
+.about-photo-wireframe::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--brass);
+  pointer-events: none;
+}
+
+.about-photo-img-wrap {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #d6e2f0;
+}
+
+.about-photo-img-wrap img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.about-caption {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(172, 128, 84, 0.4);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
