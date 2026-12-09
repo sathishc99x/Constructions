@@ -24,9 +24,9 @@ export default function App() {
       window.history.scrollRestoration = 'manual';
     }
 
-    if (window.location.hash || window.location.pathname !== '/') {
-      window.history.replaceState(null, '', `/${window.location.search}`);
-    }
+ if (window.location.hash) {
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+}
 
     window.scrollTo(0, 0);
 
